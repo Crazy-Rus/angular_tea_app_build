@@ -1,0 +1,16 @@
+<div class="col pb-4">
+  <div class="card">
+    <img src="{{ product.image }}" class="card-img-top" alt="tea_1" />
+    <div class="card-body p-4">
+      <h5 class="card-title fw-bold">{{ product.title }}</h5>
+      <p class="card-text">
+        {{ product.description | shortDescription }}
+      </p>
+      <a
+        class="btn btn-card btn-primary"
+        [routerLink]="['/product', product.id]"
+        >Подробнее</a
+      >
+    </div>
+  </div>
+</div>

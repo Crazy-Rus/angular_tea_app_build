@@ -1,0 +1,120 @@
+<section class="tea_collection">
+  <div class="container">
+    <h2 class="text-center fw-bold lh-1 mb-5 pt-5">
+      {{
+        searchQuery
+          ? 'Результаты поиска по запросу "' + searchQuery + '"'
+          : "Наши чайные коллекции"
+      }}
+    </h2>
+    <h2 class="text-center fw-bold lh-1 mb-5 pt-5" *ngIf="showText">
+      Ничего не найдено
+    </h2>
+
+    <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-3">
+      <product-card *ngFor="let product of products" [product]="product">
+      </product-card>
+      <!-- <div class="col pb-4">
+        <div class="card">
+          <img
+            src="../assets/images/tea_1.png"
+            class="card-img-top"
+            alt="tea_1"
+          />
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold">Детокс чай лайм</h5>
+            <p class="card-text">
+              Великолепный чай внесет в вашу жизнь яркие краски и вкус
+              расслабления
+            </p>
+            <a href="#" class="btn btn-card btn-primary">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      <div class="col pb-4">
+        <div class="card">
+          <img
+            src="../assets/images/tea_2.png"
+            class="card-img-top"
+            alt="tea_2"
+          />
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold">Ягодный чай</h5>
+            <p class="card-text">
+              Нотки ягод позволят вам расслабиться и насладиться великолепием
+              этого чая
+            </p>
+            <a href="#" class="btn btn-card btn-primary">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      <div class="col pb-4">
+        <div class="card">
+          <img
+            src="../assets/images/tea_3.png"
+            class="card-img-top"
+            alt="tea_3"
+          />
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold">Цветочный чай</h5>
+            <p class="card-text">
+              Душистые цветы создают невероятный аромат и наполняют вас энергией
+            </p>
+            <a href="#" class="btn btn-card btn-primary">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      <div class="col pb-4">
+        <div class="card">
+          <img
+            src="../assets/images/tea_4.png"
+            class="card-img-top"
+            alt="tea_4"
+          />
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold">Очищающий чай</h5>
+            <p class="card-text">
+              Бесподобный чай для получения утреннего заряда бодрости
+            </p>
+            <a href="#" class="btn btn-card btn-primary">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      <div class="col pb-4">
+        <div class="card">
+          <img
+            src="../assets/images/tea_5.png"
+            class="card-img-top"
+            alt="tea_5"
+          />
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold">Кислый чай</h5>
+            <p class="card-text">
+              Кислый чай для настоящих ценителей кислинки во время чаепития
+            </p>
+            <a href="#" class="btn btn-card btn-primary">Подробнее</a>
+          </div>
+        </div>
+      </div>
+      <div class="col pb-4">
+        <div class="card">
+          <img
+            src="../assets/images/tea_6.png"
+            class="card-img-top"
+            alt="tea_6"
+          />
+          <div class="card-body p-4">
+            <h5 class="card-title fw-bold">Лимонная мята</h5>
+            <p class="card-text">
+              Смесь лимона с мятой сделает ваш день самым лучшим
+            </p>
+            <a href="#" class="btn btn-card btn-primary">Подробнее</a>
+          </div>
+        </div>
+      </div> -->
+    </div>
+    <div *ngIf="loading" class="loader-bg">
+      <div class="loader"></div>
+    </div>
+  </div>
+</section>

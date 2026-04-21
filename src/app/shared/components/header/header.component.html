@@ -1,0 +1,58 @@
+<header>
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="javascript: void(0);">Logo</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a
+              class="nav-link active"
+              aria-current="page"
+              [routerLink]="''"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              >Главная</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              [routerLink]="'/catalog'"
+              routerLinkActive="active"
+              >Каталог</a
+            >
+          </li>
+        </ul>
+        <form class="d-flex" [formGroup]="searchForm" (ngSubmit)="search()">
+          <input
+            class="form-control me-2"
+            type="search"
+            placeholder="Поиск чая"
+            formControlName="searchQuery"
+          />
+          <button class="btn btn-outline-primary px-4" *ngIf="!switchKey">
+            Найти
+          </button>
+          <button
+            class="btn btn-outline-primary px-4"
+            *ngIf="switchKey"
+            (click)="resetSearch()"
+          >
+            Сброс
+          </button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</header>

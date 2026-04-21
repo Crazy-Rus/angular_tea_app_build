@@ -1,0 +1,168 @@
+<main>
+  <section class="banner">
+    <div class="container p-0">
+      <img
+        src="../assets/images/banner_tea.png"
+        class="img-fluid"
+        alt="banner_tea"
+      />
+    </div>
+  </section>
+
+  <section class="faq mb-5">
+    <div class="container">
+      <h2 class="text-center fw-bold lh-1 my-5">
+        Ответы на часто задаваемые вопросы
+      </h2>
+      <div class="accordion accordion-flush" id="accordionFlushExample">
+        <div class="accordion-item pb-3">
+          <h2 class="accordion-header" id="flush-headingOne">
+            <button
+              class="accordion-button collapsed fw-bold py-4"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseOne"
+              aria-expanded="false"
+              aria-controls="flush-collapseOne"
+            >
+              Собираете ли вы подарочные боксы?
+            </button>
+          </h2>
+          <div
+            id="flush-collapseOne"
+            class="accordion-collapse collapse"
+            aria-labelledby="flush-headingOne"
+            data-bs-parent="#accordionFlushExample"
+          >
+            <div class="accordion-body">
+              Да, у нас есть такая услуга. Мы можем собрать подарочный бокс на
+              любой вкус, объем и стоимость!
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item pb-3">
+          <h2 class="accordion-header" id="flush-headingTwo">
+            <button
+              class="accordion-button collapsed fw-bold py-4"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseTwo"
+              aria-expanded="false"
+              aria-controls="flush-collapseTwo"
+            >
+              Сколько у вас разновидностей чая?
+            </button>
+          </h2>
+          <div
+            id="flush-collapseTwo"
+            class="accordion-collapse collapse"
+            aria-labelledby="flush-headingTwo"
+            data-bs-parent="#accordionFlushExample"
+          >
+            <div class="accordion-body">У нас в ассортименте 6 видов чая.</div>
+          </div>
+        </div>
+        <div class="accordion-item pb-3">
+          <h2 class="accordion-header" id="flush-headingThree">
+            <button
+              class="accordion-button collapsed fw-bold py-4"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseThree"
+              aria-expanded="false"
+              aria-controls="flush-collapseThree"
+            >
+              В какой срок осуществляется доставка?
+            </button>
+          </h2>
+          <div
+            id="flush-collapseThree"
+            class="accordion-collapse collapse"
+            aria-labelledby="flush-headingThree"
+            data-bs-parent="#accordionFlushExample"
+          >
+            <div class="accordion-body">
+              На следующий день после поступления денежных средств.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item pb-3">
+          <h2 class="accordion-header" id="flush-headingFour">
+            <button
+              class="accordion-button collapsed fw-bold py-4"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseFour"
+              aria-expanded="false"
+              aria-controls="flush-collapseFour"
+            >
+              У вас обновляется ассортимент?
+            </button>
+          </h2>
+          <div
+            id="flush-collapseFour"
+            class="accordion-collapse collapse"
+            aria-labelledby="flush-headingFour"
+            data-bs-parent="#accordionFlushExample"
+          >
+            <div class="accordion-body">
+              Да, мы стараемся расширить наш ассортимент.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item pb-3">
+          <h2 class="accordion-header" id="flush-headingFive">
+            <button
+              class="accordion-button collapsed fw-bold py-4"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseFive"
+              aria-expanded="false"
+              aria-controls="flush-collapseFive"
+            >
+              Какого объёма у вас пачки чая?
+            </button>
+          </h2>
+          <div
+            id="flush-collapseFive"
+            class="accordion-collapse collapse"
+            aria-labelledby="flush-headingFive"
+            data-bs-parent="#accordionFlushExample"
+          >
+            <div class="accordion-body">50, 100, 250, 1000 грамм.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" tabindex="-1" id="myModal" #modalContainer>
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px">
+      <div class="modal-content text-center">
+        <div class="modal-header border-0 justify-content-end">
+          <button
+            type="button"
+            class="btn-close"
+            (click)="closeModal()"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body p-4 pt-0">
+          <h1 class="modal-title fs-5 mb-4">
+            Посмотрите наши чайные коллекции
+          </h1>
+          <div class="d-flex flex-column gap-3">
+            <a
+              type="button"
+              class="btn btn-primary"
+              routerLink="/catalog"
+              (click)="closeModal()"
+              >Смотреть</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

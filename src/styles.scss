@@ -1,0 +1,84 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Importing Bootstrap SCSS file. */
+@import "~bootstrap/scss/bootstrap";
+
+:root {
+  --bs-primary: rgb(20, 68, 138);
+  --bg-color-head-foot: rgb(248, 249, 250);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  background-color: var(--bg-color-head-foot);
+}
+
+.banner {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.card-body {
+  padding-right: 32px !important;
+}
+
+.btn-outline-primary {
+  color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.btn-primary {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.btn-card {
+  border: 0;
+  border-radius: 4px;
+  width: 200px;
+}
+
+.faq {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.accordion-item {
+  border: 0;
+
+  .accordion-button {
+    background-color: var(--bs-primary);
+    color: white;
+    border-radius: 10px !important;
+  }
+}
+
+.accordion-button::after {
+  background-image: url(../src/assets/images/vector.png) !important;
+}
+
+.accordion-body {
+  border: 0;
+}
+
+.order {
+  max-width: 666px;
+  margin: 0 auto;
+}
+
+.footer {
+  background-color: var(--bg-color-head-foot);
+}

@@ -1,0 +1,203 @@
+<section class="order pt-4 pb-5">
+  <div class="container">
+    <form
+      class="row g-3 needs-validation pt-2"
+      [formGroup]="orderForm"
+      (ngSubmit)="subForm()"
+      *ngIf="!showSuccess"
+    >
+      <h2 class="text-center fw-bold lh-1 mb-5">Сделать заказ</h2>
+      <div class="col-12">
+        <label class="form-label">Товар</label>
+        <input type="text" class="form-control" formControlName="product" />
+      </div>
+
+      <div class="col-md-4">
+        <label
+          class="form-label"
+          [class]="{
+            'text-danger': name?.invalid && (name?.dirty || name?.touched)
+          }"
+          >Имя</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          formControlName="name"
+          [class]="{
+            'border-danger': name?.invalid && (name?.dirty || name?.touched)
+          }"
+        />
+        <div *ngIf="name?.invalid && (name?.dirty || name?.touched)">
+          <div class="text-danger" *ngIf="name?.errors?.['required']">
+            Введите имя
+          </div>
+          <div class="text-danger" *ngIf="name?.errors?.['text']">
+            Ввод буквами
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label
+          class="form-label"
+          [class]="{
+            'text-danger':
+              last_name?.invalid && (last_name?.dirty || last_name?.touched)
+          }"
+          >Фамилия</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          formControlName="last_name"
+          [class]="{
+            'border-danger':
+              last_name?.invalid && (last_name?.dirty || last_name?.touched)
+          }"
+        />
+        <div
+          *ngIf="last_name?.invalid && (last_name?.dirty || last_name?.touched)"
+        >
+          <div class="text-danger" *ngIf="last_name?.errors?.['required']">
+            Введите фамилию
+          </div>
+          <div class="text-danger" *ngIf="last_name?.errors?.['text']">
+            Ввод буквами
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label
+          class="form-label"
+          [class]="{
+            'text-danger': phone?.invalid && (phone?.dirty || phone?.touched)
+          }"
+          >Телефон</label
+        >
+        <input
+          type="tel"
+          class="form-control"
+          formControlName="phone"
+          [class]="{
+            'border-danger': phone?.invalid && (phone?.dirty || phone?.touched)
+          }"
+        />
+        <div *ngIf="phone?.invalid && (phone?.dirty || phone?.touched)">
+          <div class="text-danger" *ngIf="phone?.errors?.['required']">
+            Введите телефон
+          </div>
+          <div class="text-danger" *ngIf="phone?.errors?.['text']">
+            Неверный формат ввода
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label
+          class="form-label"
+          [class]="{
+            'text-danger':
+              country?.invalid && (country?.dirty || country?.touched)
+          }"
+          >Страна</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          formControlName="country"
+          [class]="{
+            'border-danger':
+              country?.invalid && (country?.dirty || country?.touched)
+          }"
+        />
+        <div *ngIf="country?.invalid && (country?.dirty || country?.touched)">
+          <div class="text-danger" *ngIf="country?.errors?.['required']">
+            Введите страну
+          </div>
+          <div class="text-danger" *ngIf="country?.errors?.['text']">
+            Только буквы
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label
+          class="form-label"
+          [class]="{
+            'text-danger': zip?.invalid && (zip?.dirty || zip?.touched)
+          }"
+          >Индекс</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          formControlName="zip"
+          [class]="{
+            'border-danger': zip?.invalid && (zip?.dirty || zip?.touched)
+          }"
+        />
+        <div *ngIf="zip?.invalid && (zip?.dirty || zip?.touched)">
+          <div class="text-danger" *ngIf="zip?.errors?.['required']">
+            Введите индекс
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label
+          class="form-label"
+          [class]="{
+            'text-danger':
+              address?.invalid && (address?.dirty || address?.touched)
+          }"
+          >Адрес</label
+        >
+        <input
+          type="text"
+          class="form-control"
+          formControlName="address"
+          [class]="{
+            'border-danger':
+              address?.invalid && (address?.dirty || address?.touched)
+          }"
+        />
+        <div *ngIf="address?.invalid && (address?.dirty || address?.touched)">
+          <div class="text-danger" *ngIf="address?.errors?.['required']">
+            Введите адрес
+          </div>
+          <div class="text-danger" *ngIf="address?.errors?.['text']">
+            Неверный формат ввода
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Комментарии</label>
+        <input type="text" class="form-control" formControlName="comment" />
+      </div>
+      <div class="col-12 mt-4">
+        <button
+          class="btn btn-card btn-primary"
+          [disabled]="orderForm.invalid || orderForm.disabled"
+        >
+          Отправить
+        </button>
+        <div class="text-danger" *ngIf="showError">
+          Произошла ошибка. Попробуйте ещё раз.
+        </div>
+      </div>
+    </form>
+
+    <div
+      *ngIf="showSuccess"
+      class="d-flex align-items-center justify-content-center min-vh-100"
+    >
+      <div class="alert alert-success text-center p-5">
+        <h3>Спасибо за заказ!</h3>
+        <p class="mb-3">Мы свяжемся с вами в ближайшее время!</p>
+      </div>
+    </div>
+  </div>
+</section>

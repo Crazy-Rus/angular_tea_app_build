@@ -1,0 +1,28 @@
+<div class="container">
+  <div class="row my-5">
+    <div class="row mb-3">
+      <div class="col-5 pe-3 text-center">
+        <img
+          class="img-fluid rounded"
+          src="{{ product.image }}"
+          alt="{{ product.title }}"
+        />
+      </div>
+      <div class="col pt-2">
+        <p>
+          {{ product.description }}
+        </p>
+        <p>
+          <span class="fw-bold">Цена:</span> {{ product.price }} рублей за 100
+          грамм
+        </p>
+        <a
+          class="btn btn-card btn-primary"
+          routerLink="/order"
+          [queryParams]="{ product: product.title }"
+          >Купить</a
+        >
+      </div>
+    </div>
+  </div>
+</div>
